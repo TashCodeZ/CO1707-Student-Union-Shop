@@ -1,0 +1,210 @@
+/* Styling the main body of the page */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header box to primary red and header text font color to white */
+header {
+    background-color: #BE1622;
+    color: #FFFFFF;
+    padding: 15px 25px;
+}
+
+/* Change the logo image height to 45px */
+.logo {
+    height: 45px;
+    width: auto;
+}
+
+/* Turning <header> into horizontal row and centering items */
+header {
+    display: flex;
+    align-items: center;
+}
+
+/* Added small gap between logo and title */
+.logo {
+    margin-right: 15px;
+}
+
+/* Extend the margin left area so that the menu is aligned to the right of the page */
+nav {
+    margin-left: auto;
+}
+
+/* Eliminate both circle bullets and default spacing in the element */
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Place menu options horizontally */
+nav li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+/* Color the menu links white, bold and remove the blue link underline. */
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* :hover pseudo-class: activates underlined state when mouse hovers over the link */
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Centering the page area and prevent text from overflowing on large displays */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Centering text within the welcome area using a class selector */
+.intro-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Colouring the h2 heading in the .intro-section */
+.intro-section h2 {
+    color: #0099D2;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+/* Add extra space between lines of paragraph text */
+.intro-section p {
+    line-height: 1.6;
+    color: #34516C;
+}
+
+/* Centering and limiting each video area to 640px */
+.media-section {
+    max-width: 640px;
+    margin: 0 auto 35px auto;
+    text-align: center;
+}
+
+/* Colouring the video headings using Gold and changing the font size */
+.media-section h3 {
+    color: #F2BE1A;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+/* Fill 100% of the 640px container with the video */
+.media-section video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* YouTube iframe to have flexible width and a static height */
+.media-section iframe {
+    width: 100%;
+    height: 360px;
+    border: none;
+    display: block;
+}
+
+/* Colouring footer using primary grey */
+footer {
+    background-color: #34516C;
+    color: #FFFFFF;
+    padding: 30px 25px;
+    margin-top: 40px;
+}
+
+/* Using a class selector to align the 3 footer columns next to one another using Flexbox. */
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Equally dividing the available width across the 3 columns. */
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h3 {
+    margin-top: 0;
+    color: #F2BE1A;
+}
+
+.footer-col ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+}
+
+.footer-col a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: #F2BE1A;
+}
+
+/* Using an ID selector (#burger-btn) to hide the burger button on desktop view */
+#burger-btn {
+    display: none;
+    margin-left: auto;
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 4px;
+    font-size: 1.4rem;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+/* Media query: ONLY active when display width is 768px and below (handheld touchscreens) */
+@media (max-width: 768px) {
+    /* Enable line-breaks for the menu options when the menu is opened */
+    header {
+        flex-wrap: wrap;
+    }
+
+    /* Display the burger button on small displays. */
+    #burger-btn {
+        display: block;
+    }
+
+    /* Keeping the navigation hidden until burger symbol is clicked */
+    #main-nav {
+        display: none;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    /* Show the vertical mobile menu when the "open" class is added */
+    #main-nav.open {
+        display: block;
+    }
+
+    /* Re-orientate the 3 footer columns into a vertical layout */
+    #main-nav li {
+        display: block;
+        margin: 8px 0;
+    }
+
+    /* Display the 3 footer columns vertically on mobile screens */
+    .footer-inner {
+        flex-direction: column;
+    }
+}

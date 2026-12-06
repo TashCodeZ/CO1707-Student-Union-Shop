@@ -8,13 +8,16 @@
 </head>
 <body>
 
-    <!-- Website top banner -->
+    <!-- First instance of <header>: semantic tag for the website's top banner -->
     <header>
         <img src="assets/images/logo_reverse.png" alt="University of Lancashire Logo" class="logo">
         <h1>Student Shop</h1>
 
-        <!-- Main site navigation -->
-        <nav>
+        <!-- Mobile hamburger button (hidden by default. Shown only when screen width is below 768px via CSS Media Query) -->
+        <button type="button" id="burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+
+        <!-- First instance of <nav>: semantic tag for the main site navigation -->
+        <nav id="main-nav">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="products.html">Products</a></li>
@@ -22,6 +25,68 @@
             </ul>
         </nav>
     </header>
+
+    <!-- First instance of <main>: semantic tag covering the main content of this page -->
+    <main>
+        <!-- First instance of <section>: semantic tag grouping welcome intro -->
+        <section class="intro-section">
+            <h2>Welcome Students!</h2>
+            <p>Every student at The University of Lancashire is automatically a member of the Students' Union. We're here to make life better for students — inspiring you to succeed and achieve your goals.</p>
+            <p>Everything you need to know about the University of Lancashire Students' Union starts here. Your membership starts here.</p>
+        </section>
+
+        <!-- Local MP4 video section -->
+        <section class="media-section">
+            <h3>Together</h3>
+            <video controls autoplay muted loop>
+                <source src="assets/video/video.mp4" type="video/mp4">
+                Your browser does not support the HTML5 video tag.
+            </video>
+        </section>
+
+        <!-- Embedded YouTube video section -->
+        <section class="media-section">
+            <h3>Join our global community</h3>
+            <iframe
+                src="https://www.youtube.com/embed/vzbO3x3OUJQ"
+                title="University of Lancashire Students' Union - Join our global community"
+                allowfullscreen>
+            </iframe>
+        </section>
+    </main>
+
+    <!-- First instance of <footer>: semantic tag for information at the bottom of the site along with more navigation -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="products.html">All Jumpers</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                    <li><a href="https://www.lancashiresu.co.uk/" target="_blank" rel="noopener noreferrer">Students' Union</a></li>
+                    <li><a href="https://www.lancashire.ac.uk/" target="_blank" rel="noopener noreferrer">University of Lancashire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Email: suinformation@lancashire.ac.uk</p>
+                <p>Phone: 01772 89 3000</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Location</h3>
+                <p>University of Lancashire Students' Union</p>
+                <p>Fylde Road, Preston, PR1 7BY</p>
+                <p>Registered in England</p>
+                <p>Company Number: 7623917</p>
+                <p>Registered Charity Number: 1142616</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Javascript file inserted at the bottom so that HTML elements exist before javascript starts interacting -->
+    <script src="script.js"></script>
 
 </body>
 </html>
