@@ -69,13 +69,15 @@ function displayJumpers(filterType) {
             buttonHTML = '<button type="button" class="buy-btn" disabled>Out of Stock</button>';
         }
 
-        // Insert the product card HTML into #product-grid
+        // Add the product card to the product grid
         productGrid.innerHTML +=
             '<article class="' + cardClass + '">' +
-                '<img src="' + imagePath + '" alt="' + color + ' ' + name + '">' +
-                '<h3>' + name + ' (' + color + ')</h3>' +
+                '<a href="item.html" class="product-link" onclick="openItemPage(' + i + ')">' +
+                    '<img src="' + imagePath + '" alt="' + color + ' ' + name + '">' +
+                    '<h3>' + name + ' (' + color + ')</h3>' +
+                '</a>' +
                 '<span class="stock-tag ' + stock + '">' + stock + '</span>' +
-                '<p>' + desc + ' <a href="item.html" class="read-more" onclick="openItemPage(' + i + ')">Read more</a></p>' +
+                '<p>' + desc + '</p>' +
                 '<p class="price">' + price + '</p>' +
                 buttonHTML +
             '</article>';

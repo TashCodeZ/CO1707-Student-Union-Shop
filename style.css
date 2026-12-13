@@ -309,6 +309,17 @@ footer {
     cursor: not-allowed;
 }
 
+/* Remove link style underline on clickable product image and heading */
+.product-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Give subtle visual feedback when hovering over a clickable jumper */
+.product-link:hover h3 {
+    color: #007FB0;
+}
+
 /* Media query: ONLY active when display width is 768px and below (handheld touchscreens) */
 @media (max-width: 768px) {
     /* Enable line-breaks for the menu options when the menu is opened */
