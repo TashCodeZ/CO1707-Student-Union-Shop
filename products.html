@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Shop | Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header section -->
+    <header>
+        <img src="assets/images/logo_reverse.png" alt="University of Lancashire Logo" class="logo">
+        <h1>Student Shop</h1>
+
+        <button type="button" id="burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main catalogue area -->
+    <main class="products-main">
+        <h2>Legacy Jumpers</h2>
+        <p class="page-subtitle">Discounted University of Lancashire jumpers. Going to get sold out soon!</p>
+
+        <!-- Switch between ‘All jumpers’ and ‘In stock’ filters -->
+        <div class="filter-bar">
+            <button type="button" id="btn-all" class="filter-btn active" onclick="filterJumpers('all')">All Jumpers</button>
+            <button type="button" id="btn-instock" class="filter-btn" onclick="filterJumpers('in-stock')">In Stock Only</button>
+        </div>
+
+        <!-- Container for displaying product cards -->
+        <div id="product-grid"></div>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="products.html">All Jumpers</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                    <li><a href="https://www.lancashiresu.co.uk/" target="_blank" rel="noopener noreferrer">Students' Union</a></li>
+                    <li><a href="https://www.lancashire.ac.uk/" target="_blank" rel="noopener noreferrer">University of Lancashire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Email: suinformation@lancashire.ac.uk</p>
+                <p>Phone: 01772 89 3000</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Location</h3>
+                <p>University of Lancashire Students' Union</p>
+                <p>Fylde Road, Preston, PR1 7BY</p>
+                <p>Registered in England</p>
+                <p>Company Number: 7623917</p>
+                <p>Registered Charity Number: 1142616</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
