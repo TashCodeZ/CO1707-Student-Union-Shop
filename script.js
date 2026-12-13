@@ -20,6 +20,7 @@ if (burgerBtn) {
 }
 
 
+
 // === 2. PRODUCTS PAGE: ===
 
 // 2D array: [0]name, [1]color, [2]price, [3]stock, [4]image source, [5]description
