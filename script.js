@@ -1,3 +1,5 @@
+// === Site header and navigation (used across all pages) ===
+
 // Identify both the burger button and menu in the HTML using their IDs
 const burgerBtn = document.getElementById("burger-btn");
 const mainNav = document.getElementById("main-nav");
@@ -21,7 +23,7 @@ if (burgerBtn) {
 
 
 
-// === 2. PRODUCTS PAGE: ===
+// === Products page ===
 
 // 2D array: [0]name, [1]color, [2]price, [3]stock, [4]image source, [5]description
 const jumpers = [
@@ -116,4 +118,73 @@ function addToCart(index) {
 // Load all 9 jumpers when products.html opens
 if (productGrid) {
     displayJumpers("all");
+}
+
+
+
+// === Item page: Reading selected jumper from sessionStorage ===
+
+const itemDetail = document.getElementById("item-detail");
+
+// Reads jumper details when clicked from sessionStorage and inputs the details into item.html
+function loadItemPage() {
+    if (!itemDetail) {
+        return; // Prevent from running on products.html (since no item-detail container)
+    }
+
+    const savedData = sessionStorage.getItem("selectedJumper");
+
+    // Message if someone visits item.html directly without clicking a product first
+    if (!savedData) {
+        itemDetail.innerHTML =
+            '<p>No jumper selected. Please choose a jumper from the <a href="products.html">Products page</a>.</p>';
+        return;
+    }
+
+    const jumper = JSON.parse(savedData);
+    const name = jumper[0];
+    const color = jumper[1];
+    const price = jumper[2];
+    const stock = jumper[3];
+    const imagePath = "assets/" + jumper[4];
+    const desc = jumper[5];
+
+    // Disable Add to Cart button if the selected jumper is out of stock
+    let buttonHTML = '<button type="button" class="buy-btn" onclick="addSelectedToCart()">Add to Cart</button>';
+    if (stock === "out-of-stock") {
+        buttonHTML = '<button type="button" class="buy-btn" disabled>Out of Stock</button>';
+    }
+
+    itemDetail.innerHTML =
+        '<div class="item-card">' +
+            '<div class="item-image-box">' +
+                '<img src="' + imagePath + '" alt="' + color + ' ' + name + '">' +
+            '</div>' +
+            '<div class="item-info-box">' +
+                '<h2>' + name + ' (' + color + ')</h2>' +
+                '<span class="stock-tag ' + stock + '">' + stock + '</span>' +
+                '<p class="item-desc">' + desc + '</p>' +
+                '<p class="item-price">' + price + '</p>' +
+                buttonHTML +
+            '</div>' +
+        '</div>';
+}
+
+// Save the currently viewed jumper from sessionStorage to persistent localStorage cart
+function addSelectedToCart() {
+    const savedData = sessionStorage.getItem("selectedJumper");
+    if (!savedData) {
+        return;
+    }
+
+    const jumper = JSON.parse(savedData);
+    let cart = JSON.parse(localStorage.getItem("studentShopCart")) || [];
+    cart.push(jumper);
+    localStorage.setItem("studentShopCart", JSON.stringify(cart));
+    alert(jumper[1] + " " + jumper[0] + " added to your cart!");
+}
+
+// Run loadItemPage when item.html opens
+if (itemDetail) {
+    loadItemPage();
 }

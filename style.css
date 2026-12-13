@@ -172,6 +172,8 @@ footer {
     cursor: pointer;
 }
 
+/* Product page */
+
 /* Display 3 product cards in a row */
 .products-main {
     max-width: 1100px;
@@ -315,10 +317,76 @@ footer {
     color: inherit;
 }
 
-/* Give subtle visual feedback when hovering over a clickable jumper */
+/* Give subtle color change to the heading when hovering over a clickable jumper */
 .product-link:hover h3 {
     color: #007FB0;
 }
+
+
+/* item details page */
+.item-main {
+    max-width: 950px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #007FB0;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Two-column Flexbox layout where large photo on the left and details on the right */
+.item-card {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    border: 1px solid #C7CBDA;
+    border-radius: 8px;
+    padding: 25px;
+    background-color: #FFFFFF;
+}
+
+.item-image-box {
+    flex: 1;
+}
+
+.item-image-box img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    display: block;
+}
+
+.item-info-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-info-box h2 {
+    color: #007FB0;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.item-desc {
+    color: #34516C;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.item-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #34516C;
+    margin: 10px 0 20px 0;
+}
+
 
 /* Media query: ONLY active when display width is 768px and below (handheld touchscreens) */
 @media (max-width: 768px) {
@@ -356,8 +424,13 @@ footer {
         flex-direction: column;
     }
 
-    /* Collapses product grid into 1 column in phones */
+    /* Collapses product grid into 1 column in mobile view */
     #product-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Puts the item image above the product details on mobile screens */
+    .item-card {
+        flex-direction: column;
     }
 }
