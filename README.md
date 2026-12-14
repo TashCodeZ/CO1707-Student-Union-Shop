@@ -1,6 +1,7 @@
 # University of Lancashire Student Shop (CO1707 Assignment 1)
 
 **Author:** Tashwaar Tamim
+
 **Module:** CO1707 Web Technologies
 
 **GitHub Repository:** https://github.com/TashCodeZ/CO1707-Student-Union-Shop
