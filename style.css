@@ -388,6 +388,165 @@ footer {
 }
 
 
+/* Cart page */
+
+.cart-main {
+    max-width: 950px;
+}
+
+.cart-main h2 {
+    color: #007FB0;
+    margin-bottom: 20px;
+}
+
+.empty-cart-msg {
+    padding: 25px;
+    border: 1px solid #C7CBDA;
+    border-radius: 8px;
+    text-align: center;
+    color: #34516C;
+}
+
+/* Horizontally aligned cart items in rows */
+.cart-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border: 1px solid #C7CBDA;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    background-color: #FFFFFF;
+}
+
+.cart-row img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.cart-row-info {
+    flex: 2;
+}
+
+.cart-row-info h3 {
+    margin: 0 0 5px 0;
+    color: #34516C;
+}
+
+.cart-row-info p {
+    margin: 0;
+    color: #577A9B;
+}
+
+/* Plus / minus quantity buttons */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-controls button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #007FB0;
+    background-color: #FFFFFF;
+    color: #007FB0;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.qty-controls button:hover {
+    background-color: #007FB0;
+    color: #FFFFFF;
+}
+
+.line-total {
+    font-weight: bold;
+    color: #34516C;
+    min-width: 70px;
+    text-align: right;
+}
+
+.remove-btn,
+.clear-btn {
+    background-color: #34516C;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.remove-btn:hover,
+.clear-btn:hover {
+    background-color: #BE1622;
+}
+
+/* Promo code and total price summary */
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #C7CBDA;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+.discount-box {
+    flex: 1;
+}
+
+.discount-box label {
+    display: block;
+    color: #34516C;
+    margin-bottom: 8px;
+}
+
+.discount-row {
+    display: flex;
+    gap: 10px;
+}
+
+/* Attribute selector for promo code field */
+.discount-row input[type="text"] {
+    padding: 10px;
+    border: 1px solid #919CAD;
+    border-radius: 5px;
+    flex: 1;
+}
+
+.discount-msg {
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.totals-box {
+    flex: 1;
+    text-align: right;
+    color: #34516C;
+}
+
+.grand-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #007FB0;
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+
 /* Media query: ONLY active when display width is 768px and below (handheld touchscreens) */
 @media (max-width: 768px) {
     /* Enable line-breaks for the menu options when the menu is opened */
@@ -432,5 +591,20 @@ footer {
     /* Puts the item image above the product details on mobile screens */
     .item-card {
         flex-direction: column;
+    }
+
+    /* Put cart rows and summary panel vertically on phones */
+    .cart-row,
+    .cart-summary {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .totals-box {
+        text-align: center;
+    }
+
+    .cart-actions {
+        justify-content: center;
     }
 }

@@ -188,3 +188,166 @@ function addSelectedToCart() {
 if (itemDetail) {
     loadItemPage();
 }
+
+
+// Cart page (read localStorage, group items, calculate price, apply discount) ===
+
+const cartItemsContainer = document.getElementById("cart-items");
+let discountApplied = false;
+
+// Read from local storage, group jumpers and count. Then display cart.html
+function renderCart() {
+    if (!cartItemsContainer) {
+        return; // Stop if we are not on cart.html
+    }
+
+    const cart = JSON.parse(localStorage.getItem("studentShopCart")) || [];
+    const summaryBox = document.getElementById("cart-summary");
+
+    // Display message if cart is empty. Hide summary.
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML =
+            '<p class="empty-cart-msg">Your basket is currently empty. Browse our <a href="products.html">Legacy Jumpers</a> to add items.</p>';
+        summaryBox.style.display = "none";
+        return;
+    }
+
+    summaryBox.style.display = "flex";
+    cartItemsContainer.innerHTML = "";
+
+    // Group together jumpers of same colour and count quantity. Each group is an object with jumper array and quantity.
+    const groupedItems = [];
+    for (let i = 0; i < cart.length; i++) {
+        const currentJumper = cart[i];
+        let existingGroup = null;
+
+        for (let j = 0; j < groupedItems.length; j++) {
+            if (groupedItems[j].jumper[1] === currentJumper[1]) {
+                existingGroup = groupedItems[j];
+                break;
+            }
+        }
+
+        if (existingGroup) {
+            existingGroup.quantity += 1;
+        } else {
+            groupedItems.push({ jumper: currentJumper, quantity: 1 });
+        }
+    }
+
+    let subtotal = 0;
+
+    // Build a row for each grouped jumper
+    for (let i = 0; i < groupedItems.length; i++) {
+        const jumper = groupedItems[i].jumper;
+        const qty = groupedItems[i].quantity;
+        const name = jumper[0];
+        const color = jumper[1];
+        const unitPrice = parseFloat(jumper[2].replace("£", "")); // Convert "£7.99" to number 7.99
+        const lineTotal = unitPrice * qty;
+        const imagePath = "assets/" + jumper[4];
+
+        subtotal += lineTotal;
+
+        cartItemsContainer.innerHTML +=
+            '<div class="cart-row">' +
+                '<img src="' + imagePath + '" alt="' + color + ' ' + name + '">' +
+                '<div class="cart-row-info">' +
+                    '<h3>' + name + ' (' + color + ')</h3>' +
+                    '<p>Unit Price: £' + unitPrice.toFixed(2) + '</p>' +
+                '</div>' +
+                '<div class="qty-controls">' +
+                    '<button type="button" aria-label="Decrease quantity" onclick="changeQuantity(\'' + color + '\', -1)">-</button>' +
+                    '<span>' + qty + '</span>' +
+                    '<button type="button" aria-label="Increase quantity" onclick="changeQuantity(\'' + color + '\', 1)">+</button>' +
+                '</div>' +
+                '<p class="line-total">£' + lineTotal.toFixed(2) + '</p>' +
+                '<button type="button" class="remove-btn" onclick="removeItem(\'' + color + '\')">Remove</button>' +
+            '</div>';
+    }
+
+    // Calculate discount (10% if UCLAN10 promo code is used) and total price. Update the summary box.
+    const discountAmount = discountApplied ? subtotal * 0.10 : 0;
+    const finalTotal = subtotal - discountAmount;
+
+    document.getElementById("cart-subtotal").textContent = "£" + subtotal.toFixed(2);
+    document.getElementById("cart-discount").textContent = "-£" + discountAmount.toFixed(2);
+    document.getElementById("cart-total").textContent = "£" + finalTotal.toFixed(2);
+}
+
+// Add or subtract 1 from number of jumpers (stored in local storage)
+function changeQuantity(color, change) {
+    let cart = JSON.parse(localStorage.getItem("studentShopCart")) || [];
+
+    if (change === 1) {
+        // Locate matching jumper in main jumpers list and add another entry
+        for (let i = 0; i < jumpers.length; i++) {
+            if (jumpers[i][1] === color) {
+                cart.push(jumpers[i]);
+                break;
+            }
+        }
+    } else if (change === -1) {
+        // Delete the first entry of jumpers of particular colour
+        for (let i = 0; i < cart.length; i++) {
+            if (cart[i][1] === color) {
+                cart.splice(i, 1);
+                break;
+            }
+        }
+    }
+
+    localStorage.setItem("studentShopCart", JSON.stringify(cart));
+    renderCart();
+}
+
+// Delete all entries for jumpers of a particular colour from local storage
+function removeItem(color) {
+    let cart = JSON.parse(localStorage.getItem("studentShopCart")) || [];
+    const updatedCart = [];
+
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i][1] !== color) {
+            updatedCart.push(cart[i]);
+        }
+    }
+
+    localStorage.setItem("studentShopCart", JSON.stringify(updatedCart));
+    renderCart();
+}
+
+// Delete all items from cart (stored in local storage)
+function clearCart() {
+    localStorage.removeItem("studentShopCart");
+    discountApplied = false;
+    renderCart();
+}
+
+// Check entered promo code, if correct then applies 10% off.
+function applyDiscount() {
+    const input = document.getElementById("discount-input").value.trim().toUpperCase();
+    const msg = document.getElementById("discount-msg");
+
+    if (input === "UCLAN10") {
+        discountApplied = true;
+        msg.textContent = "Code UCLAN10 applied! 10% student discount deducted.";
+        msg.style.color = "#339933";
+    } else {
+        discountApplied = false;
+        msg.textContent = "Invalid promo code. Try UCLAN10.";
+        msg.style.color = "#BE1622";
+    }
+
+    renderCart();
+}
+
+// Order confirmation message and clears cart after checkout
+function checkoutCart() {
+    alert("Thank you for shopping at the University of Lancashire Student Shop!");
+    clearCart();
+}
+
+// Call renderCart function when cart.html is opened
+if (cartItemsContainer) {
+    renderCart();
+}
